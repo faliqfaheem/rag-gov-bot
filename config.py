@@ -1,6 +1,19 @@
 """All tunable settings in one place, so evaluation runs change one thing at a time."""
 import os
 
+
+def _setting(name, default):
+    """Environment variable first, then Streamlit secrets (Streamlit Cloud), then the default.
+    Streamlit only copies secrets into the environment after st.secrets is first read,
+    which is too late for this module, so read st.secrets directly."""
+    if name in os.environ:
+        return os.environ[name]
+    try:
+        import streamlit as st
+        return st.secrets.get(name, default)
+    except Exception:  # no secrets file (local runs, tests)
+        return default
+
 # Embeddings (must be the same model for ingest and for questions)
 EMBED_MODEL = "intfloat/multilingual-e5-small"
 
@@ -19,9 +32,9 @@ CHROMA_PATH = "chroma_db"
 COLLECTION = "gov_faq"
 
 # AI model: "ollama" on your laptop, "gemini" online
-AI_PROVIDER = os.environ.get("AI_PROVIDER", "ollama")
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")  # stable Flash as of Dec 2026; check AI Studio
+AI_PROVIDER = _setting("AI_PROVIDER", "ollama")
+OLLAMA_MODEL = _setting("OLLAMA_MODEL", "qwen2.5:3b")
+GEMINI_MODEL = _setting("GEMINI_MODEL", "gemini-3.6-flash")  # stable Flash as of Dec 2026; check AI Studio
 
 # Public app limits
 MAX_QUESTIONS_PER_SESSION = 20

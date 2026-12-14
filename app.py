@@ -1,6 +1,7 @@
 """Step 4: Streamlit chat page. A thin layer over rag.answer()."""
 import csv
 import datetime
+import traceback
 
 import streamlit as st
 
@@ -52,6 +53,7 @@ if question := st.chat_input("e.g. How do I renew my driving licence?"):
         try:
             result = rag.answer(question)
         except Exception:  # e.g. the AI service is down or the free quota ran out
+            traceback.print_exc()  # shows the real cause in the Streamlit Cloud logs
             st.session_state.messages.pop()
             st.error("Sorry, the answer service isn't available right now. Please try again later.")
             st.stop()
