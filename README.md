@@ -2,7 +2,7 @@
 
 A chatbot that answers questions about **JPJ, LHDN, KWSP and JPN** services using only official government pages. Every answer cites its source, and when the documents don't cover a question it says "I don't know" instead of guessing. Works in English and Bahasa Melayu.
 
-**Live demo:** _not deployed yet (see [Deploy](#deploy-online-with-gemini))_ · **Demo video:** _to record_
+**Live demo:** https://rag-gov-bot-4gmif7d4fzccql5wuzaufr.streamlit.app/ · **Demo video:** _to record_
 
 <!-- Screenshot: add docs/screenshot.png after the first deploy -->
 
