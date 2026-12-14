@@ -57,3 +57,35 @@ def test_grouped_citations_like_1_comma_2_are_all_linked():
 def test_curly_apostrophe_refusal_is_still_a_refusal():
     r = rag.answer("q", retrieve=lambda q: HITS, llm=lambda p: "I don’t know.")
     assert r["refused"] is True
+
+
+class Busy(Exception):
+    code = 503
+
+
+def test_busy_model_falls_back_to_the_next_one():
+    tried = []
+
+    def call(model):
+        tried.append(model)
+        if model == "flash":
+            raise Busy()
+        return f"answer from {model}"
+
+    assert rag.with_fallback(["flash", "flash-lite"], call, sleep=lambda s: None) == "answer from flash-lite"
+    assert tried == ["flash", "flash", "flash-lite"]  # one retry before moving on
+
+
+def test_other_errors_are_not_retried():
+    class BadKey(Exception):
+        code = 400
+
+    def call(model):
+        raise BadKey()
+
+    try:
+        rag.with_fallback(["flash", "flash-lite"], call, sleep=lambda s: None)
+    except BadKey:
+        pass
+    else:
+        raise AssertionError("a bad request should fail straight away")

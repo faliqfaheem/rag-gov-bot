@@ -8,6 +8,7 @@ Three safeguards against made-up answers:
 import functools
 import os
 import re
+import time
 
 import config
 
@@ -103,11 +104,32 @@ def _gemini_key():
     return st.secrets["GEMINI_API_KEY"]
 
 
+BUSY_CODES = {429, 503}  # rate limit / "model is experiencing high demand"
+
+
+def with_fallback(models, call, sleep=time.sleep):
+    """Try each model in turn; a busy model gets one retry after a short wait."""
+    last = None
+    for model in models:
+        for attempt in range(2):
+            try:
+                return call(model)
+            except Exception as e:
+                if getattr(e, "code", None) not in BUSY_CODES:
+                    raise
+                last = e
+                if attempt == 0:
+                    sleep(2)
+    raise last
+
+
 def call_llm(prompt):
     if config.AI_PROVIDER == "gemini":
         from google import genai
         client = genai.Client(api_key=_gemini_key())
-        return client.models.generate_content(model=config.GEMINI_MODEL, contents=prompt).text or ""
+        models = [config.GEMINI_MODEL] + [m for m in config.GEMINI_FALLBACK_MODELS if m != config.GEMINI_MODEL]
+        return with_fallback(
+            models, lambda m: client.models.generate_content(model=m, contents=prompt).text or "")
     import ollama
     reply = ollama.chat(model=config.OLLAMA_MODEL, messages=[{"role": "user", "content": prompt}],
                         options={"temperature": 0})

@@ -35,6 +35,8 @@ COLLECTION = "gov_faq"
 AI_PROVIDER = _setting("AI_PROVIDER", "ollama")
 OLLAMA_MODEL = _setting("OLLAMA_MODEL", "qwen2.5:3b")
 GEMINI_MODEL = _setting("GEMINI_MODEL", "gemini-3.6-flash")  # stable Flash as of Dec 2026; check AI Studio
+# Tried in order when the main model is busy (HTTP 503) or rate-limited (429).
+GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 
 # Public app limits
 MAX_QUESTIONS_PER_SESSION = 20
