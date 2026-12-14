@@ -1,0 +1,10 @@
+# What the deployed app imports (Streamlit Community Cloud installs this file)
+# CPU-only PyTorch keeps the install small enough for free hosting.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit==1.68.0
+chromadb==1.5.9
+sentence-transformers==6.3.0
+google-genai==3.9.0
+pandas==3.1.2
+rank-bm25==0.2.2

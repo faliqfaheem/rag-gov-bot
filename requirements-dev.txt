@@ -1,0 +1,7 @@
+# Extra tools for collecting data, local AI and tests
+-r requirements.txt
+ollama==0.6.5
+requests==2.34.2
+beautifulsoup4==4.15.0
+langchain-text-splitters==1.2.0
+pytest==9.2.0

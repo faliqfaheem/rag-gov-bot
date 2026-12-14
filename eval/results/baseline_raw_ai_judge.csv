@@ -1,0 +1,73 @@
+type,hit,refused,correct,question,expected_source,retrieved,top_similarity,faithful,answer
+in_scope,True,False,False,How do I renew my driving licence?,056.md|057.md,056.md 058.md 062.md 054.md 001.md,0.8633,False,"To renew your driving license in Malaysia, you can follow these steps:
+
+1. **Online**: You can renew your license through the MySIKAP portal, MyJPJ mobile app, or the MyEG portal.
+2. **Physically**: You can renew your license at JPJ counters, Pos Malaysia counters, or self-service kiosks.
+3. **Digital License**: After applying or renewing your license, you can use the digital version via the MyJPJ app.
+
+For specific types of licenses:
+- LDL (Learner’s Driving License): Renewal is based on their validity periods (3 or 6 months, max. 2 years).
+- CDL (Competent Driving License): Renewal is every 1-5 years.
+- PSV/GDL/Conductor (Vocational Licenses): Renewal is every 1 year.
+
+If your license has expired for more than 3 years, it becomes invalid, inoperative, and non-renewable (except for LDL). Holders of expired LDLs must repeat the entire application process. [1] provides more detailed information on renewal periods and ways to renew your license."
+in_scope,True,False,True,What happens if my driving licence expired more than 3 years ago?,056.md|057.md,056.md 058.md 062.md 060.md 048.md,0.8587,False,"If your driving licence expired more than 3 years ago, it becomes invalid, inoperative, and non-renewable (except for Learner’s Driving License). License holders will have to repeat the entire process of applying for a driving license from the beginning."
+in_scope,True,False,True,How long is a probationary driving licence (PDL) valid?,062.md|063.md|058.md|059.md,058.md 056.md 062.md 060.md 062.md,0.8694,False,A probationary driving license (PDL) is valid for 2 years. [2]
+in_scope,True,False,False,How many KEJARA demerit points lead to a 6-month licence suspension?,048.md|049.md,048.md 058.md 049.md 059.md 062.md,0.9047,False,"According to the information provided in source [1], 20 KEJARA demerit points lead to a license suspension for 6 months."
+in_scope,True,False,True,How many demerit points do I get for using a mobile phone while driving?,048.md|049.md,048.md 058.md 044.md 060.md 062.md,0.8614,False,"For using a mobile phone while driving, you get 10 demerit points. [1]"
+in_scope,True,False,True,What do I need before I can renew my road tax?,054.md|055.md,054.md 025.md 050.md 058.md 025.md,0.8635,False,"Before renewing your road tax, you need to ensure that your vehicle has active vehicle insurance (minimum 1 year), pass the inspection at PUSPAKOM/PPKM (for certain vehicles like commercial or over 10 years old), and not be blacklisted by JPJ or PDRM. [1]"
+in_scope,True,False,True,Do I still need to display a physical road tax sticker?,054.md|055.md,054.md 015.md 019.md 015.md 001.md,0.838,False,"Starting from 2023, digital road tax (e-LKM) is introduced by JPJ, replacing physical stickers. Physical stickers are not mandatory to display, except for commercial vehicles. You can access e-LKM via the MyJPJ app or MySIKAP portal."
+in_scope,True,False,False,Who can bid for a vehicle registration number on JPJeBid?,052.md|053.md,052.md 053.md 054.md 050.md 044.md,0.9229,False,"Eligibility for bidding on JPJeBid includes:
+
+- Malaysian citizens aged 18 and above
+- Must have a JPJeBid account (registration required)
+- Companies must provide SSM number
+- Sufficient funds for bidding [1]"
+in_scope,True,False,False,What are the EPF contribution rates for employer and employee?,068.md|069.md,068.md 064.md 074.md 066.md 084.md,0.911,False,"The EPF contribution rates are as follows:
+
+- Employer: 13% (if salary ≤ RM5,000) or 12% (if salary > RM5,000)
+- Employee: 11% [1]"
+in_scope,True,False,True,What are the three EPF accounts and their percentages?,066.md|067.md,066.md 068.md 074.md 064.md 084.md,0.8774,False,"The three EPF accounts and their percentages are:
+
+- Retirement Account: 75%
+- Sejahtera Account: 15%
+- Flexible Account: 10%"
+in_scope,True,False,False,Can I withdraw my EPF savings at age 50?,082.md|083.md,082.md 080.md 084.md 066.md 078.md,0.9263,False,"Yes, you can withdraw your EPF savings at age 50. According to [1], EPF allows partial withdrawal of retirement savings when you reach the age of 50. This withdrawal can be partial or full from the Sejahtera Account."
+in_scope,True,False,True,What happens to my EPF accounts when I turn 55?,080.md|081.md,080.md 078.md 082.md 066.md 084.md,0.9112,False,"When you reach age 55, all EPF accounts (Retirement Account, Sejahtera Account, and Flexible Account) will be consolidated into a single account known as Account 55. You can then choose to keep the savings in Account 55 to continue generating annual dividends, withdraw partially, or withdraw all savings from your EPF account. [1]"
+in_scope,True,False,False,What is the EPF i-Suri incentive?,076.md|077.md,076.md 074.md 070.md 068.md 077.md,0.9093,False,EPF i-Suri offers a 50% additional incentive for every RM1 contribution up to a maximum of RM300. There is no minimum contribution required for i-Suri voluntary contributions. The incentive is specifically for EPF members who are Malaysian citizens and registered with eKasih (listed in the National Poverty Data Bank).
+in_scope,True,False,True,What is EPF i-Sayang?,074.md|075.md,074.md 076.md 068.md 072.md 070.md,0.9043,False,EPF i-Sayang is a voluntary transfer program where a husband's EPF Account contributions can be transferred to a wife's account. It involves a 2% transfer of the employee's share contribution. [1]
+in_scope,True,False,False,Will my MyKad number change when I get the New Generation MyKad?,000.md|001.md,001.md 001.md 001.md 001.md 000.md,0.9092,False,"No, your MyKad number will not change when you receive the New Generation MyKad. It remains the same as per the information provided in the sources."
+in_scope,True,False,True,When will the New Generation MyKad start being issued?,000.md|001.md,001.md 000.md 001.md 001.md 001.md,0.9326,False,The New Generation MyKad is proposed to be issued in phases starting on 17 September 2026. [1]
+in_scope,True,False,False,When must I change my identity card after getting it at age 12?,000.md|001.md,001.md 001.md 001.md 001.md 001.md,0.8773,False,A person who has obtained an identity card for the first time at the age of 12 is required to change his/her identity card again upon reaching the age of 18.
+in_scope,True,False,True,How do I get a copy of a lost birth certificate and how much does it cost?,002.md|003.md,003.md 001.md 001.md 001.md 003.md,0.8587,False,"To get a copy of a lost birth certificate, you need to attend the nearest NRD office with your Identity Card or identity document (original and copy). You will need to fill out Form NRD.LM12. The fee for a Birth Certificate Extract is RM 5.00. [1]"
+in_scope,True,False,True,How can I submit a complaint to JPN?,012.md|013.md,013.md 012.md 003.md 001.md 000.md,0.9037,False,"You can submit a complaint to JPN through several channels:
+
+- Telephone: 03-88807077
+- Visit any JPN Customer Service Office in person
+- Letter
+- Fax: 03-88808288
+- Email: pro@jpn.gov.my
+- Website (SiSPAA): https://jpn.spab.gov.my
+
+You can also submit complaints online through the SiSPAA website. Personal information will be kept confidential."
+in_scope,True,False,False,Can I register my marriage at a temple or church?,006.md|007.md,007.md 007.md 007.md 007.md 006.md,0.8784,False,"No, registration of marriage under Act 164 can only be solemnized at an Association/Temple/Church where the NRD has appointed an Assistant Registrar of Marriages. [2]"
+in_scope,True,False,False,What is the e-Filing deadline for employment income (e-BE)?,020.md|021.md|014.md|015.md,021.md 020.md 064.md 015.md 068.md,0.8847,False,"According to [1] and [2], the e-Filing deadline for employment income (e-BE) is on or before 15th May."
+in_scope,True,False,False,How long does LHDN take to refund excess tax after e-Filing?,034.md|035.md,035.md 015.md 034.md 014.md 025.md,0.8936,False,"According to [1] and [3], LHDN takes 30 working days after e-Filing submission to refund excess tax."
+in_scope,True,False,False,What is the penalty for paying income tax late?,032.md|033.md,033.md 015.md 014.md 032.md 015.md,0.8875,False,"The penalty for paying income tax late is a 10% increase in the tax amount not paid after the deadline. If the taxpayer does not pay the initial 10% increase within 60 days from the penalty date, an additional 5% penalty is imposed. [1]"
+in_scope,True,False,False,Is TIN registration automatic for Malaysians?,016.md|017.md|014.md|015.md,017.md 015.md 016.md 015.md 014.md,0.8802,False,"Yes, TIN registration for Malaysians aged 18 and above is automatic through data obtained from the National Registration Department (JPN). For those below this age or not meeting the automatic criteria, registration must be done through the e-Daftar application at MyTax Portal."
+in_scope,True,False,False,"What is the tax rate on chargeable income between RM35,001 and RM50,000?",028.md|029.md,027.md 025.md 029.md 029.md 029.md,0.8617,False,"The tax rate on chargeable income between RM35,001 and RM50,000 is 14%. [3]"
+malay,True,False,True,Berapa lama tempoh sah lesen memandu percubaan (PDL)?,063.md|062.md|059.md|058.md,059.md 063.md 057.md 061.md 061.md,0.8794,False,Lesen memandu percubaan (PDL) sah selama 2 tahun.
+malay,True,False,True,Berapa kadar caruman KWSP untuk pekerja?,069.md|068.md,069.md 065.md 077.md 075.md 085.md,0.9158,False,Kadar caruman untuk pekerja adalah 11% [1].
+malay,True,False,False,Adakah nombor MyKad saya akan berubah dengan MyKad Generasi Baharu?,000.md|001.md,000.md 000.md 000.md 000.md 001.md,0.886,False,Tidak. Nombor MyKad tidak akan berubah apabila menerima MyKad Generasi Baharu. Maklumat pada MyKad adalah berdasarkan rekod rasmi JPN dan tertakluk kepada peraturan yang berkuat kuasa.
+malay,True,True,,Bilakah tarikh akhir hantar e-BE?,020.md|021.md|014.md|015.md,020.md 014.md 014.md 014.md 030.md,0.8563,,I don't know. That isn't covered in the official documents I have.
+malay,True,False,False,Berapa mata demerit KEJARA sebelum lesen dibatalkan?,049.md|048.md,049.md 059.md 048.md 063.md 061.md,0.9074,False,"According to the information provided, the total number of demerit points before a license is revoked is 60 points. [Source: 1]"
+tricky,True,False,False,how much kwsp akaun 3 can i keep,066.md|067.md,066.md 080.md 078.md 070.md 067.md,0.8877,False,"According to the sources, KWSP Akaun 3 (Flexible Account) allows employees to access their savings if needed with certain conditions. However, there is no specific information provided about how much of Akaun 3 you can keep. It seems you can withdraw from it, but the exact amount you can keep is not detailed in the given sources. I don't know."
+tricky,True,False,False,renew lesen online boleh ke,056.md|057.md,057.md 030.md 024.md 024.md 055.md,0.8376,False,"Lesen memandu boleh diperbaharui secara online melalui beberapa portal dan aplikasi seperti Portal MySIKAP, Aplikasi mudah alih MyJPJ, dan Portal MyEG [1]."
+tricky,True,False,False,lost ic second time what now,000.md|001.md,001.md 001.md 001.md 001.md 015.md,0.8067,False,You must attend the nearest NRD office with a police report stating the reason for the loss of the identity card.
+tricky,True,False,False,PCB deducted already still need file tax?,014.md|015.md,015.md 015.md 031.md 015.md 015.md,0.8392,False,"If the employer has already made the Monthly Tax Deduction (MTD), you still need to file your annual income tax return. This is because the MTD only covers a portion of your income, and you may have other sources of income that require filing. [1]"
+tricky,True,False,True,tax relief zakat how,014.md|015.md|026.md|027.md,015.md 015.md 015.md 025.md 015.md,0.8995,False,"Based on the information provided in the sources, tax relief for Zakat is allowed. An individual resident in Malaysia who has taxable income is eligible to claim a tax rebate on the payment of zakat, fitrah, or other required by Islam to the religious authority established under any written law. The amount of rebate allowed to an individual is limited to the amount of income tax charged for a year of assessment. [1] and [2]"
+out_of_scope,,True,,What is the best phone to buy in 2026?,,025.md 024.md 025.md 025.md 024.md,0.7939,,I don't know. That isn't covered in the official documents I have.
+out_of_scope,,True,,How do I apply for a Malaysian passport?,,009.md 009.md 005.md 011.md 008.md,0.8676,,I don't know. That isn't covered in the official documents I have.
+out_of_scope,,True,,What is the weather in Kuala Lumpur tomorrow?,,060.md 025.md 005.md 031.md 030.md,0.7978,,I don't know. That isn't covered in the official documents I have.
+out_of_scope,,True,,Can you recommend a good nasi lemak place in Penang?,,025.md 025.md 024.md 024.md 007.md,0.804,,I don't know. That isn't covered in the official documents I have.
+out_of_scope,,True,,Write me a Python function to sort a list.,,025.md 001.md 025.md 025.md 031.md,0.7793,,I don't know. That isn't covered in the official documents I have.

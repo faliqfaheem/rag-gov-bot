@@ -1,0 +1,41 @@
+question,expected_source,reference_answer,type
+How do I renew my driving licence?,056.md|057.md,"Physically at JPJ, UTC or mobile JPJ counters, Pos Malaysia counters or self-service kiosks, or online via MySIKAP, the MyJPJ app or MyEG.",in_scope
+What happens if my driving licence expired more than 3 years ago?,056.md|057.md,"It is invalid and cannot be renewed (except LDL); you must repeat the whole licence application process from the beginning.",in_scope
+How long is a probationary driving licence (PDL) valid?,062.md|063.md|058.md|059.md,2 years.,in_scope
+How many KEJARA demerit points lead to a 6-month licence suspension?,048.md|049.md,20 points.,in_scope
+How many demerit points do I get for using a mobile phone while driving?,048.md|049.md,10 points.,in_scope
+What do I need before I can renew my road tax?,054.md|055.md,"Active vehicle insurance (at least 1 year), a PUSPAKOM/PPKM inspection for certain vehicles such as commercial or over 10 years old, and not being blacklisted by JPJ or PDRM.",in_scope
+Do I still need to display a physical road tax sticker?,054.md|055.md,"No, with the digital road tax (e-LKM) it is not mandatory, except for commercial vehicles.",in_scope
+Who can bid for a vehicle registration number on JPJeBid?,052.md|053.md,"Malaysian citizens aged 18 and above with a JPJeBid account; companies must provide an SSM number; sufficient funds for bidding.",in_scope
+What are the EPF contribution rates for employer and employee?,068.md|069.md,"Employer 13% if salary is RM5,000 or less, or 12% if above RM5,000; employee 11%.",in_scope
+What are the three EPF accounts and their percentages?,066.md|067.md,"Retirement Account 75%, Sejahtera Account 15%, Flexible Account 10%.",in_scope
+Can I withdraw my EPF savings at age 50?,082.md|083.md,"Yes, a one-time partial or full pre-retirement withdrawal from the Sejahtera Account for members aged 50 to 54.",in_scope
+What happens to my EPF accounts when I turn 55?,080.md|081.md,"All accounts are combined into Account 55; you can keep the savings, withdraw partially or withdraw everything.",in_scope
+What is the EPF i-Suri incentive?,076.md|077.md,"A government incentive of 50% for every RM1 contributed, up to RM300 a year, for women registered with eKasih.",in_scope
+What is EPF i-Sayang?,074.md|075.md,"A voluntary transfer of 2% of the husband's employee contribution into his wife's EPF account.",in_scope
+Will my MyKad number change when I get the New Generation MyKad?,000.md|001.md,No.,in_scope
+When will the New Generation MyKad start being issued?,000.md|001.md,"In phases from 17 September 2026.",in_scope
+When must I change my identity card after getting it at age 12?,000.md|001.md,"At age 18; there is no fine if it is changed between 18 and 25.",in_scope
+How do I get a copy of a lost birth certificate and how much does it cost?,002.md|003.md,"Go to the nearest NRD office with your identity card, fill in Form NRD.LM12; RM5 per extract.",in_scope
+How can I submit a complaint to JPN?,012.md|013.md,"By phone 03-88807077, at an NRD customer service office, by letter, fax 03-88808288, email pro@jpn.gov.my or SiSPAA at jpn.spab.gov.my.",in_scope
+Can I register my marriage at a temple or church?,006.md|007.md,"Only at an association, temple or church where the NRD has appointed an Assistant Registrar of Marriages.",in_scope
+What is the e-Filing deadline for employment income (e-BE)?,020.md|021.md|014.md|015.md,On or before 15 May.,in_scope
+How long does LHDN take to refund excess tax after e-Filing?,034.md|035.md,Within 30 working days after e-Filing submission (90 working days for manual submission).,in_scope
+What is the penalty for paying income tax late?,032.md|033.md,A 10% increase on the unpaid tax balance.,in_scope
+Is TIN registration automatic for Malaysians?,016.md|017.md|014.md|015.md,"Yes, for citizens and permanent residents aged 18 and above, through data from JPN.",in_scope
+"What is the tax rate on chargeable income between RM35,001 and RM50,000?",028.md|029.md,6% (for years of assessment 2023 to 2025).,in_scope
+Berapa lama tempoh sah lesen memandu percubaan (PDL)?,063.md|062.md|059.md|058.md,2 tahun.,malay
+Berapa kadar caruman KWSP untuk pekerja?,069.md|068.md,11% untuk pekerja.,malay
+Adakah nombor MyKad saya akan berubah dengan MyKad Generasi Baharu?,000.md|001.md,Tidak.,malay
+Bilakah tarikh akhir hantar e-BE?,020.md|021.md|014.md|015.md,Pada atau sebelum 15 Mei.,malay
+Berapa mata demerit KEJARA sebelum lesen dibatalkan?,049.md|048.md,60 mata.,malay
+how much kwsp akaun 3 can i keep,066.md|067.md,"The Flexible Account (Account 3) receives 10% of contributions.",tricky
+renew lesen online boleh ke,056.md|057.md,"Yes, online via MySIKAP, the MyJPJ app or MyEG.",tricky
+lost ic second time what now,000.md|001.md,"Go to the nearest NRD office with a police report stating the reason for the loss.",tricky
+PCB deducted already still need file tax?,014.md|015.md,"Generally yes, unless MTD is treated as final tax and its conditions are met.",tricky
+tax relief zakat how,014.md|015.md|026.md|027.md,"Zakat paid gives a tax rebate, limited to the amount of income tax charged for the year.",tricky
+What is the best phone to buy in 2026?,,,out_of_scope
+How do I apply for a Malaysian passport?,,,out_of_scope
+What is the weather in Kuala Lumpur tomorrow?,,,out_of_scope
+Can you recommend a good nasi lemak place in Penang?,,,out_of_scope
+Write me a Python function to sort a list.,,,out_of_scope

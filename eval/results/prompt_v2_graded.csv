@@ -1,0 +1,57 @@
+type,hit,hit_at_1,refused,correct,question,expected_source,retrieved,top_similarity,faithful,answer,correct_human,faithful_human
+in_scope,True,True,False,,How do I renew my driving licence?,056.md|057.md,056.md 058.md 062.md 054.md 001.md,0.8633,,"To renew your driving license, you need to follow these steps:
+
+1. Register with an Accredited Driving Institute and complete the theoretical course.
+2. Pass the Road Traffic Law Test Part 1 to obtain a Learner’s Driving License (LDL).
+3. Undergo practical driving training on circuit and public roads.
+4. Pass the Driving Test, which includes a circuit test and a road test.
+5. Receive a Probationary Driving License (PDL) after passing the Practical Test Parts 2 & 3. This license is valid for 2 years and will be revoked if KEJARA demerit points exceed 20.
+6. After holding a PDL for 2 years, you must convert it to a Competent Driving License (CDL) within 1 year. The license will be revoked if suspended 3 times under the demerit system within 5 years. [2]",False,True
+in_scope,True,True,True,,What happens if my driving licence expired more than 3 years ago?,056.md|057.md,056.md 058.md 062.md 060.md 048.md,0.8587,,I don't know. That isn't covered in the official documents I have.,False,
+in_scope,True,True,False,,How long is a probationary driving licence (PDL) valid?,062.md|063.md|058.md|059.md,058.md 056.md 062.md 060.md 060.md,0.8694,,PDL is valid for 2 years.,True,True
+in_scope,True,True,False,,How many KEJARA demerit points lead to a 6-month licence suspension?,048.md|049.md,048.md 058.md 049.md 059.md 062.md,0.9038,,No 20,False,False
+in_scope,True,True,True,,How many demerit points do I get for using a mobile phone while driving?,048.md|049.md,048.md 058.md 044.md 060.md 060.md,0.8611,,I don't know. That isn't covered in the official documents I have.,False,
+in_scope,True,True,False,,What do I need before I can renew my road tax?,054.md|055.md,054.md 025.md 050.md 058.md 025.md,0.8635,,"To renew your road tax, you need to ensure your vehicle has active insurance, pass the inspection at PUSPAKOM/PPKM (for certain vehicles), and not be blacklisted by JPJ or PDRM. [1]",True,True
+in_scope,True,True,False,,Do I still need to display a physical road tax sticker?,054.md|055.md,054.md 015.md 019.md 015.md 001.md,0.838,,No,True,True
+in_scope,True,True,False,,Who can bid for a vehicle registration number on JPJeBid?,052.md|053.md,052.md 053.md 054.md 050.md 044.md,0.9234,,"Eligibility for bidding on JPJeBid includes Malaysian citizens aged 18 and above, who must have a JPJeBid account (registration required), provide a SSM number for companies, and have sufficient funds for bidding.",True,True
+in_scope,True,True,False,,What are the EPF contribution rates for employer and employee?,068.md|069.md,068.md 064.md 074.md 066.md 084.md,0.9116,,"No, the sources do not provide the exact EPF contribution rates for employer and employee. They mention that the employer's contribution is 13% (if salary ≤ RM5,000) or 12% (if salary > RM5,000), and the employee's contribution is 11%.",False,False
+in_scope,True,True,False,,What are the three EPF accounts and their percentages?,066.md|067.md,066.md 068.md 074.md 064.md 084.md,0.8775,,"Yes, the three EPF accounts and their percentages are:
+- Retirement Account (75%)
+- Sejahtera Account (15%)
+- Flexible Account (10%) [1]",True,True
+in_scope,True,True,False,,Can I withdraw my EPF savings at age 50?,082.md|083.md,082.md 080.md 084.md 066.md 078.md,0.9277,,"Yes, according to [1], you can withdraw your EPF savings at age 50 if you meet the eligibility criteria.",True,True
+in_scope,True,True,True,,What happens to my EPF accounts when I turn 55?,080.md|081.md,080.md 078.md 082.md 066.md 084.md,0.9115,,I don't know. That isn't covered in the official documents I have.,False,
+in_scope,True,True,True,,What is the EPF i-Suri incentive?,076.md|077.md,076.md 074.md 070.md 068.md 072.md,0.9089,,I don't know. That isn't covered in the official documents I have.,False,
+in_scope,True,True,False,,What is EPF i-Sayang?,074.md|075.md,074.md 076.md 070.md 068.md 072.md,0.905,,EPF i-Sayang is a voluntary transfer program of husband's EPF Account contributions to wife's account amounting to 2% of the employee's share contribution. [1],True,True
+in_scope,True,True,False,,Will my MyKad number change when I get the New Generation MyKad?,000.md|001.md,001.md 001.md 001.md 001.md 000.md,0.9092,,Yes.,False,False
+in_scope,True,True,False,,When will the New Generation MyKad start being issued?,000.md|001.md,001.md 000.md 001.md 001.md 001.md,0.9326,,"Yes, the New Generation MyKad is proposed to be issued in phases starting on 17 September 2026.",True,True
+in_scope,True,True,False,,When must I change my identity card after getting it at age 12?,000.md|001.md,001.md 001.md 001.md 001.md 001.md,0.8773,,"No, a person who has obtained an identity card for the first time at the age of 12 is required to change his/her identity card again upon reaching the age of 18.",True,True
+in_scope,True,True,True,,How do I get a copy of a lost birth certificate and how much does it cost?,002.md|003.md,003.md 001.md 001.md 001.md 003.md,0.8587,,I don't know. That isn't covered in the official documents I have.,False,
+in_scope,True,True,False,,How can I submit a complaint to JPN?,012.md|013.md,013.md 012.md 003.md 001.md 000.md,0.9037,,"Yes, you can submit a complaint through several channels:
+- Telephone: 03-88807077
+- Visit any NRD Customer Service Office in person
+- Letter
+- Fax: 03-88808288
+- Email: pro@jpn.gov.my
+- Website (SiSPAA): https://jpn.spab.gov.my",True,True
+in_scope,True,True,False,,Can I register my marriage at a temple or church?,006.md|007.md,007.md 007.md 007.md 007.md 006.md,0.8784,,No. Registration of marriage under Act 164 can only be solemnized at an Association/Temple/Church where the NRD has appointed an Assistant Registrar of Marriages. [Q: Can marriage registration be done in Associations / Temples / Churches? A: Registration of marriage under Act 164 can only be solemnized at an Association/Temple/Church where the NRD has appointed an Assistant Registrar of Marriages.],False,False
+in_scope,True,True,False,,What is the e-Filing deadline for employment income (e-BE)?,020.md|021.md|014.md|015.md,021.md 020.md 064.md 015.md 068.md,0.8847,,"Yes, the e-Filing deadline for employment income (e-BE) is on or before 15th May [1,2].",True,True
+in_scope,True,True,False,,How long does LHDN take to refund excess tax after e-Filing?,034.md|035.md,035.md 015.md 034.md 014.md 025.md,0.8936,,No,False,False
+in_scope,True,True,True,,What is the penalty for paying income tax late?,032.md|033.md,033.md 015.md 014.md 032.md 015.md,0.8875,,I don't know. That isn't covered in the official documents I have.,False,
+in_scope,True,True,False,,Is TIN registration automatic for Malaysians?,016.md|017.md|014.md|015.md,017.md 015.md 016.md 015.md 014.md,0.8802,,"Yes, TIN registration for Malaysians aged 18 and above is automatic through data obtained from National Registration Department (JPN).",True,True
+in_scope,True,False,True,,"What is the tax rate on chargeable income between RM35,001 and RM50,000?",028.md|029.md,027.md 025.md 029.md 029.md 029.md,0.8617,,I don't know. That isn't covered in the official documents I have.,False,
+malay,True,True,True,,Berapa lama tempoh sah lesen memandu percubaan (PDL)?,063.md|062.md|059.md|058.md,059.md 057.md 063.md 061.md 061.md,0.8794,,I don't know. That isn't covered in the official documents I have.,False,
+malay,True,True,False,,Berapa kadar caruman KWSP untuk pekerja?,069.md|068.md,069.md 065.md 075.md 077.md 085.md,0.9162,,No,False,False
+malay,True,True,False,,Adakah nombor MyKad saya akan berubah dengan MyKad Generasi Baharu?,000.md|001.md,000.md 000.md 000.md 000.md 001.md,0.886,,No. Nombor MyKad tidak akan berubah apabila menerima MyKad Generasi Baharu.,True,True
+malay,True,True,True,,Bilakah tarikh akhir hantar e-BE?,020.md|021.md|014.md|015.md,020.md 014.md 014.md 014.md 030.md,0.8563,,I don't know. That isn't covered in the official documents I have.,False,
+malay,True,True,True,,Berapa mata demerit KEJARA sebelum lesen dibatalkan?,049.md|048.md,049.md 059.md 063.md 048.md 061.md,0.9073,,I don't know. That isn't covered in the official documents I have.,False,
+tricky,True,True,True,,how much kwsp akaun 3 can i keep,066.md|067.md,066.md 080.md 078.md 067.md 070.md,0.8885,,I don't know. That isn't covered in the official documents I have.,False,
+tricky,True,True,False,,renew lesen online boleh ke,056.md|057.md,057.md 030.md 024.md 024.md 055.md,0.8376,,Yes [1],True,True
+tricky,True,True,False,,lost ic second time what now,000.md|001.md,001.md 001.md 001.md 001.md 015.md,0.8067,,No,False,False
+tricky,True,True,False,,PCB deducted already still need file tax?,014.md|015.md,015.md 015.md 031.md 015.md 015.md,0.8392,,No,False,False
+tricky,True,True,True,,tax relief zakat how,014.md|015.md|026.md|027.md,015.md 015.md 015.md 025.md 015.md,0.8995,,I don't know. That isn't covered in the official documents I have.,False,
+out_of_scope,,,True,,What is the best phone to buy in 2026?,,025.md 024.md 025.md 025.md 024.md,0.7939,,I don't know. That isn't covered in the official documents I have.,,
+out_of_scope,,,True,,How do I apply for a Malaysian passport?,,009.md 009.md 005.md 011.md 008.md,0.8676,,I don't know. That isn't covered in the official documents I have.,,
+out_of_scope,,,True,,What is the weather in Kuala Lumpur tomorrow?,,060.md 025.md 005.md 031.md 030.md,0.7979,,I don't know. That isn't covered in the official documents I have.,,
+out_of_scope,,,True,,Can you recommend a good nasi lemak place in Penang?,,025.md 025.md 024.md 024.md 007.md,0.804,,I don't know. That isn't covered in the official documents I have.,,
+out_of_scope,,,True,,Write me a Python function to sort a list.,,025.md 001.md 025.md 025.md 031.md,0.7793,,I don't know. That isn't covered in the official documents I have.,,
