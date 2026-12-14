@@ -33,6 +33,7 @@ JUNK_LINES = {
     "Buka Semua", "Tutup Semua", "Open All", "Close All", "Expand All", "Collapse All",
     "Skip to content", "Langkau ke kandungan",
 }
+READ_MORE = re.compile(r"((Reference|Rujukan)\s*:\s*)?(Read more|Baca lagi|Baca lanjut)", re.I)
 
 
 def fetch(url, raw_path, params=None):
@@ -108,6 +109,8 @@ def lexical_to_text(node, depth=0):
         return "\n## " + lexical_to_text(kids, depth).strip() + "\n\n"
     if t == "paragraph":
         s = lexical_to_text(kids, depth).strip()
+        if READ_MORE.fullmatch(s):  # link-only lines; the link itself isn't kept
+            return ""
         return s + "\n\n" if s else ""
     if t == "list":
         return lexical_to_text(kids, depth + 1) + "\n"

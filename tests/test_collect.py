@@ -54,3 +54,12 @@ def test_mygov_rich_text_becomes_plain_text():
     ]}}
     text = lexical_to_text(body).strip()
     assert text == "Ways to renew:\n\n- MyJPJ app\n- JPJ counter\n\nEligibility\n16 years old and above"
+
+
+def test_mygov_read_more_link_lines_are_dropped():
+    body = {"root": {"children": [
+        {"type": "paragraph", "children": [{"type": "text", "text": "CDL: 1-5 years"}]},
+        {"type": "paragraph", "children": [{"type": "text", "text": "Reference: Read more"}]},
+        {"type": "paragraph", "children": [{"type": "text", "text": "Rujukan: Read more"}]},
+    ]}}
+    assert lexical_to_text(body).strip() == "CDL: 1-5 years"

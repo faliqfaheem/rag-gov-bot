@@ -11,7 +11,8 @@ import re
 
 import config
 
-REFUSAL = "I don't know. That isn't covered in the official documents I have."
+REFUSAL = ("I don't know. That isn't covered in the official documents I have.\n\n"
+           "Maaf, maklumat ini tiada dalam dokumen rasmi yang saya ada.")
 
 # Kept deliberately short: a longer "v2" prompt (exact numbers, no leading Yes/No)
 # made the 3B model answer "No"/"Yes" fragments and refuse far more often.
@@ -120,10 +121,11 @@ def answer(question, retrieve=retrieve, llm=call_llm):
 
     sources = "\n\n".join(f"[{i + 1}] {h['text']}" for i, h in enumerate(hits))
     text = llm(PROMPT.format(sources=sources, question=question)).strip()
-    if text.lower().startswith(("i don't know", "i do not know", "saya tidak tahu")):
+    if text.lower().replace("\u2019", "'").startswith(("i don't know", "i do not know", "saya tidak tahu")):
         return {"answer": REFUSAL, "sources": [], "hits": hits, "refused": True}
 
-    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 0 < int(n) <= len(hits)})
+    numbers = [n for group in re.findall(r"\[([\d,\s]+)\]", text) for n in re.findall(r"\d+", group)]
+    cited = sorted({int(n) for n in numbers if 0 < int(n) <= len(hits)})
     used = [{"n": n, "title": hits[n - 1]["meta"].get("title"), "url": hits[n - 1]["meta"]["source_url"]}
             for n in cited]
     return {"answer": text, "sources": used, "hits": hits, "refused": False}

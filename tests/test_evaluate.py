@@ -63,3 +63,11 @@ def test_faithfulness_counts_answered_questions_only_and_prefers_hand_grades():
          "faithful": None, "faithful_human": None},
     ]
     assert summarize(rows)["faithfulness"] == pytest.approx(1 / 2)
+
+
+def test_hand_grades_typed_as_words_are_read_correctly():
+    rows = [
+        {"type": "in_scope", "hit": True, "refused": False, "correct": True, "correct_human": "no"},
+        {"type": "in_scope", "hit": True, "refused": False, "correct": False, "correct_human": "YES"},
+    ]
+    assert summarize(rows)["answer_correctness"] == pytest.approx(1 / 2)

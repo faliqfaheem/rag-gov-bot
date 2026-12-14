@@ -64,7 +64,7 @@ def _graded(row, key="correct"):
     """A hand grade (e.g. correct_human) wins over the AI judge when present."""
     human = row.get(f"{key}_human")
     if human is not None and human == human:  # not None / NaN
-        return bool(human)
+        return str(human).strip().lower() in {"1", "1.0", "true", "yes", "y"}
     return bool(row.get(key)) if row.get(key) == row.get(key) else False
 
 

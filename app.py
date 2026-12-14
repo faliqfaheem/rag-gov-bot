@@ -36,8 +36,9 @@ for m in st.session_state.messages:
             with st.expander("Retrieved chunks"):
                 for h in m["hits"]:
                     sim = h.get("similarity")
-                    st.markdown(f"**{h['meta'].get('title')}** ({h['meta']['file']}, "
-                                f"similarity {sim:.3f})" if sim is not None else f"**{h['meta'].get('title')}**")
+                    label = f"**{h['meta'].get('title')}** ({h['meta']['file']}"
+                    label += f", similarity {sim:.3f})" if sim is not None else ")"
+                    st.markdown(label)
                     st.text(h["text"][:600])
 
 if question := st.chat_input("e.g. How do I renew my driving licence?"):
@@ -48,7 +49,12 @@ if question := st.chat_input("e.g. How do I renew my driving licence?"):
     st.session_state.asked += 1
     st.session_state.messages.append({"role": "user", "content": question})
     with st.spinner("Searching official documents…"):
-        result = rag.answer(question)
+        try:
+            result = rag.answer(question)
+        except Exception:  # e.g. the AI service is down or the free quota ran out
+            st.session_state.messages.pop()
+            st.error("Sorry, the answer service isn't available right now. Please try again later.")
+            st.stop()
     text = result["answer"]
     if result["sources"]:
         text += "\n\n**Sources**\n" + "\n".join(

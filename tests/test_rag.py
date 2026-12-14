@@ -47,3 +47,13 @@ def test_ai_saying_it_does_not_know_counts_as_a_refusal():
     r = rag.answer("Obscure question", retrieve=lambda q: HITS, llm=lambda p: "I don't know.")
     assert r["refused"] is True
     assert r["sources"] == []
+
+
+def test_grouped_citations_like_1_comma_2_are_all_linked():
+    r = rag.answer("q", retrieve=lambda q: HITS, llm=lambda p: "Renew online [1, 2].")
+    assert [s["n"] for s in r["sources"]] == [1, 2]
+
+
+def test_curly_apostrophe_refusal_is_still_a_refusal():
+    r = rag.answer("q", retrieve=lambda q: HITS, llm=lambda p: "I don’t know.")
+    assert r["refused"] is True

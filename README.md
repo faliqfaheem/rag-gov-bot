@@ -15,7 +15,7 @@ Rules for renewing a licence, filing tax or withdrawing EPF are spread across fo
 ```mermaid
 flowchart LR
   subgraph once["Runs once (ingestion)"]
-    A[data/sources.csv<br/>86 official pages] --> B[collect.py<br/>download + clean<br/>Q/A pairs kept together]
+    A[data/sources.csv<br/>43 official pages x EN/MS] --> B[collect.py<br/>download + clean<br/>Q/A pairs kept together]
     B --> C[ingest.py<br/>1500-char chunks<br/>multilingual-e5-small]
     C --> D[(Chroma<br/>302 chunks)]
   end
@@ -43,9 +43,9 @@ Three safeguards against made-up answers:
 
 ## Data
 
-86 pages, each saved in English and Malay where available (`data/sources.csv`, cleaned copies in `data/clean/`):
+43 official pages, each saved in English and Malay, so 86 documents (`data/sources.csv`, cleaned copies in `data/clean/`):
 
-| Agency | Source | Pages |
+| Agency | Source | Documents (EN + MS) |
 |---|---|---|
 | JPN | jpn.gov.my FAQ pages (MyKad, birth, death, marriage, citizenship, adoption, complaints) | 14 |
 | LHDN | hasil.gov.my individual tax pages and FAQ | 30 |
@@ -61,17 +61,21 @@ Frozen test set: 40 questions written before any tuning (`eval/test_questions.cs
 | Version | Retrieval hit rate (top 5) | Top-1 hit rate | Answer correctness | Faithfulness | Correct refusals | Wrong refusals |
 |---|---|---|---|---|---|---|
 | **Baseline** (chunk 1500, top-5, vector search) | **100%** | **97%** | **89%** | **91%** | **100%** | **3%** |
-| Chunk 800 (retrieval only) | 100% | 94% | not run | not run | not run | not run |
-| + Hybrid search, BM25 + RRF (retrieval only) | 100% | 91% | not run | not run | not run | not run |
+| Chunk 800 (retrieval only) | 100% | 94% | not run | not run | 40%* | 0%* |
+| + Hybrid search, BM25 + RRF (retrieval only) | 100% | 91% | not run | not run | 60%* | 0%* |
 | Stricter prompt "v2" | 100% | 97% | 40% | 65% | 100% | 34% |
+| **Final run**: baseline settings again, after code-review fixes | **100%** | **97%** | **86%** | **86%** | **80%** | **0%** |
 
-Answer correctness and faithfulness were **graded by hand**. The guide's AI-judge approach was tried first: with the same 3B model as judge, it agreed with hand grades on only 51% of answers (it marked clearly correct answers such as "20 points" as wrong) and called every answer unfaithful. Grades are in the `correct_human` and `faithful_human` columns of `eval/results/*_graded.csv`, so they can be checked or redone.
+\* Retrieval-only runs refuse on the similarity threshold alone, with no AI. The baseline scores 60% / 0% on that same measure; its 100% above includes the AI's own "I don't know" replies. Top-1 for the baseline comes from its retrieval-only run.
+
+Answer correctness and faithfulness were **graded by hand**. The guide's AI-judge approach was tried first: with the same 3B model as judge, it agreed with hand grades on only 17 of 34 answered questions (50%) (it marked clearly correct answers such as "20 points" as wrong) and called every answer unfaithful. Grades are in the `correct_human` and `faithful_human` columns of `eval/results/*_graded.csv`. The first pass of grading was done by Claude (the AI assistant that helped build this) reading each answer against its reference; review and correct them yourself before quoting these numbers, then re-score with `python evaluate.py --summarize <file>`.
 
 What the numbers say:
 
 - **Retrieval is not the bottleneck.** The right page is in the top 5 for every in-scope question, so smaller chunks and hybrid search had nothing to fix. Both actually pushed the right chunk down from first place (top-1 97% → 94% and 91%), so the baseline settings stay.
 - **The threshold alone can't separate in-scope from out-of-scope questions.** "How do I apply for a Malaysian passport?" scores 0.868, higher than the real question "lost ic second time what now" (0.807). The prompt's "I don't know" rule is what catches it, so both safeguards are needed.
 - **A longer prompt hurt the small model badly.** Adding rules (copy numbers exactly, don't start with Yes or No) made Qwen 3B reply with fragments like "No" and wrongly refuse 34% of real questions (from 3%); correctness fell from 89% to 40%. The short prompt stays.
+- **The same settings give different answers on a second run.** The final run used the baseline settings (the only code changes were the bilingual refusal message, citation parsing and removing "Read more" link lines from two pages). Qwen's answers still shifted: it now answered the Malay e-BE question it had refused, but it answered the passport question with made-up steps ("visit an NRD office") instead of refusing. Single runs of a small local model swing by a few points, so differences under about 5 points here aren't meaningful.
 - **The remaining errors are the small model's.** It misread the income-tax rate table (said 14% instead of 6%), refused one Malay question whose answer was in the retrieved chunks, and didn't connect "Akaun 3" with the Flexible Account. A larger model (Gemini online) is the next thing to measure.
 
 Re-run everything with `python evaluate.py --label "my change"`; retrieval-only comparisons take seconds with `--retrieval-only`.
@@ -104,7 +108,7 @@ To rebuild the data from scratch:
 ```bash
 python collect.py   # downloads into data/raw/ once, writes data/clean/
 python ingest.py    # rebuilds chroma_db/
-pytest              # 15 tests for the cleaners, answer logic and scoring
+pytest              # tests for the cleaners, answer logic and scoring
 python evaluate.py --label "baseline"
 ```
 
@@ -118,7 +122,7 @@ python evaluate.py --label "baseline"
    AI_PROVIDER = "gemini"
    ```
    Never commit the key; `.streamlit/secrets.toml` is git-ignored. If a key ever leaks, delete it in AI Studio and make a new one.
-4. `GEMINI_MODEL` in `config.py` is set to `gemini-3.6-flash`; check AI Studio for the current Flash model name.
+4. `GEMINI_MODEL` in `config.py` is `gemini-3.6-flash`, listed as the stable Flash model in Google's model docs in December 2026; check AI Studio in case it has changed. The Gemini path hasn't been run yet (it needs your key).
 
 Free-tier data may be used by Google to improve its products. That's fine for public FAQ text, but don't send private data through it. The app limits each session to 20 questions to protect the free quota.
 
@@ -127,7 +131,7 @@ If the app runs out of memory on Streamlit Cloud, deploy the same repo to a free
 ## Limitations and next steps
 
 - Government rules change; answers are only as current as the last `collect.py` run (each page records its collection date, and MyGOV pages their last update). The app tells users to confirm on the agency's site.
-- 86 pages cover common questions, not every service. Passports (Immigration) and many LHDN business topics aren't included.
+- 43 pages cover common questions, not every service. Passports (Immigration) and many LHDN business topics aren't included.
 - Measure answer quality with Gemini as the answer model, and use it as the AI judge to see whether a stronger judge agrees with the hand grades.
 - Add a short glossary to the prompt for common slang ("akaun 3" = Flexible Account, "PCB" = MTD).
 - Reranking with a multilingual cross-encoder (`BAAI/bge-reranker-v2-m3`) if top-1 retrieval drops as more pages are added.
